@@ -213,14 +213,13 @@
           <button type="button" class="tool" data-tool="high" aria-pressed="true"><span class="tool-big hi">H</span><span class="tool-word" data-t="s3.tool.high"></span></button>
           <button type="button" class="tool" data-tool="low" aria-pressed="false"><span class="tool-big lo">T</span><span class="tool-word" data-t="s3.tool.low"></span></button>
           <button type="button" class="tool" data-tool="probe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V2"/><path d="M5 3h13l-3 3.5 3 3.5H5"/></svg><span class="tool-word" data-t="s3.tool.probe"></span></button>
-        </div>
-        <div class="size-row" id="s3sizeRow">
-          <span class="size-label" data-t="s3.size"></span>
-          <span class="size-hint" data-t="s3.probeHint"></span>
-          <div class="size-dots" role="group" data-t-aria="s3.size">
-            <button type="button" class="size-dot" data-size="0"><i></i></button>
-            <button type="button" class="size-dot" data-size="1"><i></i></button>
-            <button type="button" class="size-dot" data-size="2"><i></i></button>
+          <div class="tool-size" id="s3sizeRow" role="group" data-t-aria="s3.size">
+            <span class="tool-size-label" data-t="s3.size"></span>
+            <div class="size-dots">
+              <button type="button" class="size-dot" data-size="0"><i></i></button>
+              <button type="button" class="size-dot" data-size="1"><i></i></button>
+              <button type="button" class="size-dot" data-size="2"><i></i></button>
+            </div>
           </div>
         </div>
       </div>

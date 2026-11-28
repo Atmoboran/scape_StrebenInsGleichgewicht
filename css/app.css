@@ -321,3 +321,18 @@
 #f3 .hint-badge { right: auto; left: 10px; top: 10px; max-width: calc(100% - 120px); }
 .cut-panel .cut-range { margin: 0; padding: 0; border: 0; }
 .map-rot svg { width: 28px; height: 28px; stroke-width: 1.6; }
+
+/* tool bar: Hoch | Tief | Messen | size (three circles), one row under the map */
+.tool-bar .tool { flex: 1 1 0; }
+.tool-size { flex: 1.35 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 2px; }
+.tool-size-label { font-weight: var(--fw-medium); font-size: 10px; letter-spacing: .05em; text-transform: var(--caps); opacity: .65; }
+.tool-size .size-dots { gap: 2px; }
+.tool-size .size-dot { width: 32px; height: 34px; }
+.tool-size .size-dot[data-size="0"] i { width: 10px; height: 10px; }
+.tool-size .size-dot[data-size="1"] i { width: 17px; height: 17px; }
+.tool-size .size-dot[data-size="2"] i { width: 25px; height: 25px; }
+.tool-size[data-tool="low"] .size-dot i { border-color: var(--c-red, #E41513); }
+.tool-size.probe { opacity: .3; }
+.tool-size .size-dot:disabled { cursor: default; }
+:root[data-view="desktop"] #f3.fit { height: calc(100svh - var(--head-h) - 24px - 62px); }
+.lab-stage .tool-bar { margin-bottom: 12px; }

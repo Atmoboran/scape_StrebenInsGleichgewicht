@@ -435,7 +435,7 @@
   cv.addEventListener('pointerleave', () => { painting = false; if (!dragStation) pointer = null; });
   // tools: H, T, wind vane; each of H and T keeps its own size
   // tool bar under the map: Hoch malen / Tief malen / Wind messen; below it the size of H or T as
-  // three circles (klein, mittel, groß). With the wind vane that row shows a hint instead, so nothing jumps.
+  // three circles (klein, mittel, groß) in the same row; with the wind vane they are inactive (nothing jumps).
   const sizeRow = $('#s3sizeRow'), dots = $$('#s3sizeRow .size-dot');
   // diameter in km: the dashed circle has a radius of 1.6 σ; 1 px of the map ≈ 7.8 km (42° of latitude on 600 px)
   const km = v => Math.round(2 * v * CW * 1.6 * 7.8 / 100) * 100;
@@ -443,6 +443,7 @@
     sizeRow.classList.toggle('probe', tool === 'probe');
     sizeRow.dataset.tool = tool;
     dots.forEach((d, i) => {
+      d.disabled = tool === 'probe';
       d.setAttribute('aria-pressed', String(SIZES[i] === SIZE[tool]));
       d.setAttribute('aria-label', t('s3.sizeOut', km(SIZES[i])));
       d.title = t('s3.sizeOut', km(SIZES[i]));
