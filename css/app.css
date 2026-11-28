@@ -78,11 +78,6 @@
 .tool-letter.hi { color: var(--c-blue-2, #3274BA); }
 .tool-letter.lo { color: var(--c-red, #E41513); }
 .btn.tool[aria-pressed="true"] .tool-letter { color: inherit; }
-.size-range { flex: 1 1 200px; }
-.size-range.off { opacity: .35; pointer-events: none; }
-.size-range label { min-width: 0; }
-.size-dot { --d: 18px; flex: none; width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; }
-.size-dot::after { content: ""; width: var(--d); height: var(--d); border-radius: 50%; border: 2px dashed var(--line); }
 /* view, rotation and pause share one row */
 .s3-controls { align-items: center; flex-wrap: nowrap; gap: 8px; }
 .s3-controls .switch, .s3-controls .seg { flex: none; }
@@ -278,3 +273,40 @@
 /* view toggle: picture and word, like the experiment buttons in stage 1 */
 .icon-seg .btn { flex-direction: column; gap: 3px; min-height: 52px; padding: 4px 10px; }
 .icon-seg .btn svg { width: 22px; height: 22px; }
+
+/* ---- Hoch und Tief: tool bar directly under the map, size of H / T as three circles ---- */
+.tool-bar { display: flex; border: var(--line-width) solid var(--line); border-top: 0; background: var(--paper); }
+.tool-bar .tool {
+  flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px;
+  min-height: 60px; padding: 6px 4px; border: 0; border-right: var(--line-width) solid var(--line); background: var(--paper); color: var(--ink); cursor: pointer;
+  -webkit-user-select: none; user-select: none; touch-action: manipulation;
+}
+.tool-bar .tool:last-child { border-right: 0; }
+.tool-big { font-weight: var(--fw-medium); font-size: 26px; line-height: 1; }
+.tool-big.hi { color: var(--c-blue-2, #3274BA); }
+.tool-big.lo { color: var(--c-red, #E41513); }
+.tool-bar .tool svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; }
+.tool-word { font-weight: var(--fw-medium); font-size: 12px; letter-spacing: .05em; text-transform: var(--caps); white-space: nowrap; }
+.tool-bar .tool[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.tool-bar .tool[aria-pressed="true"] .tool-big { color: var(--paper); }
+:root[data-view="desktop"] .tool-bar .tool:not([aria-pressed="true"]):hover { background: var(--accent-pale); }
+/* the size row keeps its height; with the wind vane it shows a hint instead of the circles */
+.size-row { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 4px 10px; border: var(--line-width) solid var(--line); border-top: 0; background: var(--paper); margin-bottom: 12px; }
+.size-label { font-weight: var(--fw-medium); font-size: 12px; letter-spacing: .05em; text-transform: var(--caps); margin-right: auto; }
+.size-hint { display: none; font-size: 13px; }
+.size-row.probe .size-label, .size-row.probe .size-dots { display: none; }
+.size-row.probe .size-hint { display: block; }
+.size-dots { display: flex; align-items: center; gap: 6px; }
+.size-dot { width: 46px; height: 42px; display: flex; align-items: center; justify-content: center; border: var(--line-width) solid transparent; background: none; cursor: pointer; padding: 0; }
+.size-dot i { display: block; border-radius: 50%; border: 2px dashed var(--c-blue-2, #3274BA); }
+.size-row[data-tool="low"] .size-dot i { border-color: var(--c-red, #E41513); }
+.size-dot[data-size="0"] i { width: 14px; height: 14px; }
+.size-dot[data-size="1"] i { width: 24px; height: 24px; }
+.size-dot[data-size="2"] i { width: 34px; height: 34px; }
+.size-dot[aria-pressed="true"] { border-color: var(--line); }
+.size-dot[aria-pressed="true"] i { border-style: solid; background: var(--accent-pale); }
+/* desktop: map + tool bar + size row together fill the screen height */
+:root[data-view="desktop"] #f3.fit { height: calc(100svh - var(--head-h) - 24px - 112px); }
+/* the slider panel now starts with rotation and view */
+.spots.first { margin-top: 0; padding-top: 0; border-top: 0; }
+.size-row { height: 54px; min-height: 0; }   /* fixed: circles or hint, the row never changes height */

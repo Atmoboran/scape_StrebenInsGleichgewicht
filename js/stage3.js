@@ -26,7 +26,8 @@
   const SUN_DEFAULT = false, ARROWS_DEFAULT = true, SPEED_DEFAULT = 1;
   const BALANCE = 1.0, LEAK = 0.025;   // diffusion (cells²/s) and loss over the map edge (1/s) at speed 1
   const PAINT_RATE = 7;                // hPa per second at the centre while the finger is held down
-  const SIZE = { high: 4.5, low: 3 };  // spread of a painted high / low in grid cells (highs are wider)
+  const SIZES = [2.6, 3.6, 4.6];       // spread of a painted high / low in grid cells: klein, mittel, groß
+  const SIZE = { high: 4.6, low: 3.6 }; // each tool keeps its own size; highs start wider than lows
   const STATION_R = 24;                // radius of the measuring station (the magnifier ring)
   let tool = 'high', paused = false, speed = SPEED_DEFAULT;
   // measuring station: one on the map, one in the side view; null = not placed
@@ -433,20 +434,26 @@
   cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
   cv.addEventListener('pointerleave', () => { painting = false; if (!dragStation) pointer = null; });
   // tools: H, T, wind vane; each of H and T keeps its own size
-  const sizeIn = $('#s3size'), sizeOut = $('#s3sizeOut');
-  // size in km: the dashed circle has a radius of 1.6 σ; 1 px of the map ≈ 7.8 km (42° of latitude on 600 px)
+  // tool bar under the map: Hoch malen / Tief malen / Wind messen; below it the size of H or T as
+  // three circles (klein, mittel, groß). With the wind vane that row shows a hint instead, so nothing jumps.
+  const sizeRow = $('#s3sizeRow'), dots = $$('#s3sizeRow .size-dot');
+  // diameter in km: the dashed circle has a radius of 1.6 σ; 1 px of the map ≈ 7.8 km (42° of latitude on 600 px)
+  const km = v => Math.round(2 * v * CW * 1.6 * 7.8 / 100) * 100;
   const showSize = () => {
-    const v = SIZE[tool] || SIZE.high;
-    sizeIn.value = v;
-    sizeOut.textContent = t('s3.sizeOut', Math.round(2 * v * CW * 1.6 * 7.8 / 100) * 100);
+    sizeRow.classList.toggle('probe', tool === 'probe');
+    sizeRow.dataset.tool = tool;
+    dots.forEach((d, i) => {
+      d.setAttribute('aria-pressed', String(SIZES[i] === SIZE[tool]));
+      d.setAttribute('aria-label', t('s3.sizeOut', km(SIZES[i])));
+      d.title = t('s3.sizeOut', km(SIZES[i]));
+    });
   };
-  $$('#s3tool .pick').forEach(b => b.addEventListener('click', () => {
+  $$('#s3tool .tool').forEach(b => b.addEventListener('click', () => {
     tool = b.dataset.tool; pointer = null;
-    $$('#s3tool .pick').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
-    $('#s3sizeRow').classList.toggle('off', tool === 'probe');
+    $$('#s3tool .tool').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     showSize();
   }));
-  sizeIn.addEventListener('input', () => { if (SIZE[tool]) { SIZE[tool] = parseFloat(sizeIn.value); showSize(); } });
+  dots.forEach((d, i) => d.addEventListener('click', () => { if (SIZE[tool]) { SIZE[tool] = SIZES[i]; showSize(); } }));
   showSize();
   // Earth's rotation (switch) and pausing the balance
   $('#s3rot').addEventListener('click', e => { rotOn = !rotOn; e.currentTarget.setAttribute('aria-checked', String(rotOn)); });

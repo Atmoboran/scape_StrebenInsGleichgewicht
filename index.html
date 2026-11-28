@@ -200,12 +200,21 @@
     <div class="lab">
       <div class="lab-stage">
         <div class="stage-frame square fit sim-frame" id="f3">
-          <div class="pick-ctl" role="group" data-t-aria="s3.toolsAria" id="s3tool">
-            <button type="button" class="pick" data-tool="high" aria-pressed="true" data-t-title="s3.toolHigh"><i class="hi">H</i><span data-t="s3.tool.high"></span></button>
-            <button type="button" class="pick" data-tool="low" aria-pressed="false" data-t-title="s3.toolLow"><i class="lo">T</i><span data-t="s3.tool.low"></span></button>
-            <button type="button" class="pick" data-tool="probe" aria-pressed="false" data-t-title="s3.toolProbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V2"/><path d="M5 3h13l-3 3.5 3 3.5H5"/></svg><span data-t="s3.tool.probe"></span></button>
-          </div>
           <canvas id="c3" class="paint" data-t-aria="s3.canvasAria"></canvas>
+        </div>
+        <div class="tool-bar" role="group" data-t-aria="s3.toolsAria" id="s3tool">
+          <button type="button" class="tool" data-tool="high" aria-pressed="true"><span class="tool-big hi">H</span><span class="tool-word" data-t="s3.tool.high"></span></button>
+          <button type="button" class="tool" data-tool="low" aria-pressed="false"><span class="tool-big lo">T</span><span class="tool-word" data-t="s3.tool.low"></span></button>
+          <button type="button" class="tool" data-tool="probe" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V2"/><path d="M5 3h13l-3 3.5 3 3.5H5"/></svg><span class="tool-word" data-t="s3.tool.probe"></span></button>
+        </div>
+        <div class="size-row" id="s3sizeRow">
+          <span class="size-label" data-t="s3.size"></span>
+          <span class="size-hint" data-t="s3.probeHint"></span>
+          <div class="size-dots" role="group" data-t-aria="s3.size">
+            <button type="button" class="size-dot" data-size="0"><i></i></button>
+            <button type="button" class="size-dot" data-size="1"><i></i></button>
+            <button type="button" class="size-dot" data-size="2"><i></i></button>
+          </div>
         </div>
       </div>
       <div class="lab-post">
@@ -216,10 +225,7 @@
         <button type="button" class="info" aria-controls="s3-note" data-t-aria="kit.infoAria"></button>
       </div>
       <div class="strength">
-        <div class="strength-head"><label for="s3size" data-t="s3.size"></label><output id="s3sizeOut" for="s3size"></output></div>
-        <div id="s3sizeRow"><input type="range" id="s3size" min="2" max="6" step="0.5" value="4.5">
-        <div class="strength-scale" aria-hidden="true"><span data-t="s3.sizeLow"></span><span data-t="s3.sizeHigh"></span></div></div>
-        <div class="spots">
+        <div class="spots first">
           <button type="button" class="switch" role="switch" aria-checked="false" id="s3rot"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span data-t="s3.rot"></span></button>
           <div class="seg icon-seg" role="group" data-t-aria="s3.view" id="s3view">
             <button type="button" class="btn" data-view="top" aria-pressed="true" data-t-aria="s3.viewTop" data-t-title="s3.viewTop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/></svg><span class="btn-sub" data-t="s3.viewTop"></span></button>

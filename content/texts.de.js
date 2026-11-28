@@ -208,7 +208,8 @@ window.TEXTS = {
     toolHigh: 'Hoch malen (Luft dazu)',
     toolLow: 'Tief malen (Luft weg)',
     toolProbe: 'Windmesser: Wind messen',
-    tool: { high: 'Hoch', low: 'Tief', probe: 'Messen' },
+    tool: { high: 'Hoch malen', low: 'Tief malen', probe: 'Wind messen' },
+    probeHint: 'Tipp auf die Karte: dort misst die Station.',
     sizeLow: 'klein',
     sizeHigh: 'groß',
     sizeOut: km => 'Ø ' + km + ' km',
@@ -225,7 +226,7 @@ window.TEXTS = {
     sunOn: 'Sonne an',
     sunOff: 'Sonne aus',
     arrows: 'Pfeile',
-    howto: '<p>Wähle oben links im Bild <b>Hoch</b> oder <b>Tief</b> und halte den Finger auf die Karte: Mit H häufst du Luft an (Hoch), mit T nimmst du sie weg (Tief). Mit <b>Größe</b> stellst du ein, wie groß das Hoch oder Tief wird.</p><p>Mit <b>Messen</b> (Fähnchen) stellst du eine Messstation auf: Tipp auf die Karte, und sie misst dort Windrichtung und Windstärke. Du kannst sie verschieben, danach wieder H oder T wählen und weitermalen – die Station misst weiter. Tippst du mit dem Windmesser auf die Station, verschwindet sie.</p><p>Die Linien sind <b>Isobaren</b>: Je enger sie liegen, desto stärker weht der Wind.</p><p><b>Erdrotation</b>: Auf der Nordhalbkugel wird der Wind nach rechts abgelenkt. Er kreist dann gegen den Uhrzeigersinn um das Tief – und das Tief füllt sich langsamer.</p><p>Mit dem Ansicht-Schalter (Kreise = von oben, Schichten = von der Seite) schaust du <b>von der Seite</b> auf die Luft und wählst, wo geschnitten wird: Im Hoch sinkt die Luft ab und der Himmel wird klar, im Tief steigt sie auf und es bilden sich Wolken.</p><p><b>▶ / ❚❚</b>: Der Druckausgleich läuft oder steht still – zum Beispiel, um in Ruhe zu messen. <b>Tempo</b> bestimmt, wie schnell sich die Unterschiede ausgleichen. <b>↻</b> holt die Ausgangslage mit Islandtief und Azorenhoch zurück.</p>',
+    howto: '<p>Wähle unter der Karte <b>Hoch malen</b> oder <b>Tief malen</b> und halte den Finger auf die Karte: Mit H häufst du Luft an (Hoch), mit T nimmst du sie weg (Tief). Mit den drei Kreisen bei <b>Größe</b> stellst du ein, wie groß das Hoch oder Tief wird.</p><p>Mit <b>Wind messen</b> (Fähnchen) stellst du eine Messstation auf: Tipp auf die Karte, und sie misst dort Windrichtung und Windstärke. Du kannst sie verschieben, danach wieder H oder T wählen und weitermalen – die Station misst weiter. Tippst du mit dem Windmesser auf die Station, verschwindet sie.</p><p>Die Linien sind <b>Isobaren</b>: Je enger sie liegen, desto stärker weht der Wind.</p><p><b>Erdrotation</b>: Auf der Nordhalbkugel wird der Wind nach rechts abgelenkt. Er kreist dann gegen den Uhrzeigersinn um das Tief – und das Tief füllt sich langsamer.</p><p>Mit dem Ansicht-Schalter (Kreise = von oben, Schichten = von der Seite) schaust du <b>von der Seite</b> auf die Luft und wählst, wo geschnitten wird: Im Hoch sinkt die Luft ab und der Himmel wird klar, im Tief steigt sie auf und es bilden sich Wolken.</p><p><b>▶ / ❚❚</b>: Der Druckausgleich läuft oder steht still – zum Beispiel, um in Ruhe zu messen. <b>Tempo</b> bestimmt, wie schnell sich die Unterschiede ausgleichen. <b>↻</b> holt die Ausgangslage mit Islandtief und Azorenhoch zurück.</p>',
     canvas: {
       high: 'H',
       low: 'T',
