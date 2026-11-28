@@ -276,7 +276,7 @@
     text(ctx, t('s3.canvas.west'), 12, H - 18, 14, K.ink);
     text(ctx, t('s3.canvas.east'), W - 60, H - 18, 14, K.ink, 500, 'right');
     const lh = Math.max(15, SCAPE.minFont(ctx)) * 1.35;
-    text(ctx, t('s3.canvas.cut', fmt(cutLat, cutLat % 1 ? 1 : 0)), W - 14, 10 + lh, 15, K.ink, 500, 'right', 'alphabetic', K.paper);
+    text(ctx, t('s3.canvas.cut', fmt(cutLat, cutLat % 1 ? 1 : 0)), 14, 10 + lh, 15, K.ink, 500, 'left', 'alphabetic', K.paper);
     text(ctx, t('s3.canvas.sideIsobars'), 14, GROUND - 60 - 8, 12, K.mapIsobar, 500, 'left', 'alphabetic', K.paper);
     // brush preview: where the high or low will grow (its width)
     if (pointer && tool !== 'probe') {
@@ -456,7 +456,7 @@
   dots.forEach((d, i) => d.addEventListener('click', () => { if (SIZE[tool]) { SIZE[tool] = SIZES[i]; showSize(); } }));
   showSize();
   // Earth's rotation (switch) and pausing the balance
-  $('#s3rot').addEventListener('click', e => { rotOn = !rotOn; e.currentTarget.setAttribute('aria-checked', String(rotOn)); });
+  $('#s3rot').addEventListener('click', e => { rotOn = !rotOn; e.currentTarget.setAttribute('aria-pressed', String(rotOn)); });
   // ▶ / ❚❚: the pressure balance runs or is frozen; Tempo: how fast it evens out; ↻: back to the start
   $('#s3play').addEventListener('click', e => {
     paused = !paused;
