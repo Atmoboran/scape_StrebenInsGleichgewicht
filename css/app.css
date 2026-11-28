@@ -347,3 +347,28 @@
 :root[data-view="mobile"] .tool-size .size-dot[data-size="0"] i { width: 12px; height: 12px; }
 :root[data-view="mobile"] .tool-size .size-dot[data-size="1"] i { width: 20px; height: 20px; }
 :root[data-view="mobile"] .tool-size .size-dot[data-size="2"] i { width: 30px; height: 30px; }
+
+/* =========================================================================
+   Desktop: each frame exactly as big as its drawing (no cream gaps), as
+   large as the screen height allows; picture and controls sit side by side,
+   centred on the page. Fullscreen keeps its own rules.
+   ========================================================================= */
+:root[data-view="desktop"] {
+  --avail: calc(100svh - var(--head-h) - 24px);                         /* height under the header */
+  --colmax: calc(100vw - 2 * var(--gutter) - 380px - 36px);             /* width left of the controls */
+}
+:root[data-view="desktop"] .lab { grid-template-columns: max-content minmax(300px, 380px); justify-content: center; }
+:root[data-view="desktop"] .lab-stage { max-width: var(--colmax); }
+/* stage 1: square drawing under the difference bar */
+:root[data-view="desktop"] #f1.fit { width: min(var(--colmax), calc(var(--avail) - 46px)); height: auto; margin: 0; }
+:root[data-view="desktop"] #f1:not(.is-full):not(:fullscreen) > canvas { flex: none; aspect-ratio: 1 / 1 !important; }
+/* stage 2: the 900 × 690 cross-section */
+:root[data-view="desktop"] #f2.fit { width: min(var(--colmax), calc(var(--avail) * 900 / 690)); height: auto; margin: 0; }
+:root[data-view="desktop"] #f2:not(.is-full):not(:fullscreen) > canvas { flex: none; aspect-ratio: 900 / 690 !important; }
+/* stage 3: square map, the tool bar exactly as wide as the map */
+:root[data-view="desktop"] #f3.fit,
+:root[data-view="desktop"] #part-stufe-3 .tool-bar { width: min(var(--colmax), calc(var(--avail) - 62px)); margin-left: 0; margin-right: 0; }
+:root[data-view="desktop"] #f3.fit { height: auto; }
+:root[data-view="desktop"] #f3:not(.is-full):not(:fullscreen) > canvas { flex: none; aspect-ratio: 1 / 1 !important; }
+/* Land-See-Wind: the first hint sits in the sky below the wind banner */
+#f2 .hint-badge { top: 26%; }

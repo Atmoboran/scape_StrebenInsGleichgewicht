@@ -30,8 +30,8 @@
   const INK_CELLS = 4;                 // the glass is cut into 4 × 4 fields for counting the ways
   let mode = 'waerme', P = [], wallOpen = false, d0 = 1, frac = 1, inkDone = false;
   // warm & cold: two blocks and the channel between them; the gate sits in the channel at x = WX
-  const BL = { x0: M, x1: 236, y0: 96, y1: 504 }, BR = { x0: 364, x1: W - M, y0: 96, y1: 504 };
-  const CH = { x0: BL.x1, x1: BR.x0, y0: 236, y1: 364 };
+  const BL = { x0: M, x1: 236, y0: 128, y1: 556 }, BR = { x0: 364, x1: W - M, y0: 128, y1: 556 };   // labels above, small margin below
+  const CH = { x0: BL.x1, x1: BR.x0, y0: 278, y1: 406 };
   const GLASS = { x0: M, x1: W - M, y0: M, y1: H - M };
   let gateBottom = CH.y1, keHot = 1, keCold = 0;
   // smoothed side temperatures; the heat-flow arrow shows while heat flows and stays off once the
