@@ -19,7 +19,7 @@
   const hideBadge = Streben.firstHint($('#f2'), 's2.badge');
   const SUN = ['s2.sunOn', 's2.sunOff'];
   const show = { arrows: true, isobars: true, smoke: true, tracers: true };
-  const DAY_RATE = 0.5;                  // hours per second while "Zeit läuft" is on
+  const speedSel = $('#s2speed'), playBtn = $('#s2play');   // Tempo: hours per second while the day runs
   const ARC_Y = BASE - 70, ARC_RX = 390, ARC_RY = 380;   // path of sun and moon across the sky
   let time = 13, auto = false, sunOn = true, drag = null;
   let Tl = 24, Ts = 17;
@@ -45,7 +45,7 @@
 
   const update = dt => {
     // time runs by itself only with "Zeit läuft" (not while dragging or during the boat task)
-    if (auto && !drag && !task.active) time = (time + DAY_RATE * dt) % 24;
+    if (auto && !drag && !task.active) time = (time + parseFloat(speedSel.value) * dt) % 24;
     showTime();
     const s = sunOn ? sunF(time) : 0;
     const TlEq = sunOn ? 11 + 16 * s : 16, TsEq = sunOn ? 16 + 1.5 * s : 16;
@@ -273,7 +273,10 @@
   };
   cv.addEventListener('pointermove', move);
   ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
-  $('#s2auto').addEventListener('click', e => { hideBadge(); auto = !auto; e.currentTarget.setAttribute('aria-checked', String(auto)); });
+  // ▶ / ❚❚: let the day run by itself, or stop it; ↻: back to 13 o'clock
+  const setAuto = on => { auto = on; playBtn.setAttribute('aria-pressed', String(on)); };
+  playBtn.addEventListener('click', () => { hideBadge(); setAuto(!auto); });
+  $('#s2reset').addEventListener('click', () => { setAuto(false); setTime(13); task.active = false; status.textContent = ''; });
   // dev mode: sun and what the drawing shows
   const setShow = (k, on) => {
     show[k] = on;

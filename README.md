@@ -92,6 +92,20 @@ content/texts.de.js every visible text (edit or translate here)
 theme/              the design: font, palette, logo, colours (see theme/README.md)
 ```
 
+## Controls (same shape as the other SCAPE° exhibits, e.g. the Chaos-Pendel)
+
+Under every picture: a control row – the big yellow main button
+(Ausgleichsströme: open/close the gate or a new drop; Land-See-Wind and
+Hoch und Tief: ▶/❚❚), a "Tempo" select (langsam/normal/schnell), ↻ to start
+again, and (i), which opens the explanations right under the row. Settings
+with a value sit in a boxed slider panel (time of day; size of H/T in km
+with the Earth's rotation switch and the view toggle, picture plus word).
+In Hoch und Tief the tools Hoch / Tief / Messen are chips inside the
+picture. Tasks: a full-width "Aufgaben" button with the progress; on the
+desktop the numbered list unfolds under it, on phones it opens as a pop-up.
+The stages are cream; on the desktop they fill the left column and the
+screen height.
+
 ## Style rule: numbers never move the layout
 
 Changing values use **tabular figures** (every digit the same width,

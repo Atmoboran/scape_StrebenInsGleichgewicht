@@ -329,8 +329,7 @@
     lens(x, y, [u / ms, v / ms], Math.min(1, ms / 20), [t('s3.canvas.probe', fmt(ms, 1), dir)]);
   };
   const pausedLabel = () => {
-    const lh = Math.max(15, SCAPE.minFont(ctx)) * 1.35;
-    text(ctx, t('s3.canvas.paused'), 14, 10 + lh, 15, K.ink, 500, 'left', 'alphabetic', K.paper);
+    text(ctx, t('s3.canvas.paused'), 14, H - 16, 15, K.ink, 500, 'left', 'alphabetic', K.paper);
   };
 
   const drawCoasts = () => {
@@ -384,7 +383,7 @@
     if (paused) pausedLabel();
     if (SCAPE.dev) {
       const lh = Math.max(15, SCAPE.minFont(ctx)) * 1.35;
-      text(ctx, t(sunOn ? 's3.canvas.sunOn' : 's3.canvas.sunOff'), 14, 10 + 2 * lh, 15, K.ink, 500, 'left', 'alphabetic', K.paper);
+      text(ctx, t(sunOn ? 's3.canvas.sunOn' : 's3.canvas.sunOff'), 14, H - 16 - lh, 15, K.ink, 500, 'left', 'alphabetic', K.paper);
     }
   };
 
@@ -434,15 +433,16 @@
   cv.addEventListener('pointerup', stop); cv.addEventListener('pointercancel', stop);
   cv.addEventListener('pointerleave', () => { painting = false; if (!dragStation) pointer = null; });
   // tools: H, T, wind vane; each of H and T keeps its own size
-  const sizeIn = $('#s3size'), sizeDot = $('#s3sizeRow .size-dot');
+  const sizeIn = $('#s3size'), sizeOut = $('#s3sizeOut');
+  // size in km: the dashed circle has a radius of 1.6 σ; 1 px of the map ≈ 7.8 km (42° of latitude on 600 px)
   const showSize = () => {
     const v = SIZE[tool] || SIZE.high;
     sizeIn.value = v;
-    sizeDot.style.setProperty('--d', (8 + (v - 2) * 7) + 'px');
+    sizeOut.textContent = t('s3.sizeOut', Math.round(2 * v * CW * 1.6 * 7.8 / 100) * 100);
   };
-  $$('#s3tool .btn').forEach(b => b.addEventListener('click', () => {
+  $$('#s3tool .pick').forEach(b => b.addEventListener('click', () => {
     tool = b.dataset.tool; pointer = null;
-    $$('#s3tool .btn').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+    $$('#s3tool .pick').forEach(x => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
     $('#s3sizeRow').classList.toggle('off', tool === 'probe');
     showSize();
   }));
@@ -450,10 +450,13 @@
   showSize();
   // Earth's rotation (switch) and pausing the balance
   $('#s3rot').addEventListener('click', e => { rotOn = !rotOn; e.currentTarget.setAttribute('aria-checked', String(rotOn)); });
-  $('#s3balance').addEventListener('click', e => {
+  // ▶ / ❚❚: the pressure balance runs or is frozen; Tempo: how fast it evens out; ↻: back to the start
+  $('#s3play').addEventListener('click', e => {
     paused = !paused;
-    e.currentTarget.setAttribute('aria-checked', String(!paused));
+    e.currentTarget.setAttribute('aria-pressed', String(!paused));
   });
+  $('#s3speed').addEventListener('change', e => { speed = parseFloat(e.target.value); });
+  $('#s3reset').addEventListener('click', () => { reset(); station.top = station.side = null; });
   // top or side view
   const cutSlider = $('#s3cut'), cutVal = $('#s3cutVal');
   const setCut = lat => { cutLat = clamp(Math.round(lat * 2) / 2, 31, 71); cutSlider.value = cutLat; cutVal.textContent = t('s3.cutVal', fmt(cutLat, cutLat % 1 ? 1 : 0)); };
@@ -474,13 +477,9 @@
   // dev mode
   const setSun = on => { sunOn = on; pressToggle($('#s3sun'), on, ['s3.sunOn', 's3.sunOff']); };
   const setArrows = on => { showArrows = on; pressToggle($('#s3arrows'), on); };
-  const speedIn = $('#s3speed'), speedOut = $('#s3speedVal');
-  const setSpeed = v => { speed = v; speedIn.value = v; speedOut.textContent = t('s3.speedVal', fmt(v, 1)); };
-  speedIn.addEventListener('input', () => setSpeed(parseFloat(speedIn.value)));
-  setSpeed(SPEED_DEFAULT);
   $('#s3sun').addEventListener('click', () => setSun(!sunOn));
   $('#s3arrows').addEventListener('click', () => setArrows(!showArrows));
-  window.addEventListener('scape:dev', e => { if (!e.detail) { setSun(SUN_DEFAULT); setArrows(ARROWS_DEFAULT); setSpeed(SPEED_DEFAULT); } });
+  window.addEventListener('scape:dev', e => { if (!e.detail) { setSun(SUN_DEFAULT); setArrows(ARROWS_DEFAULT); } });
   reset();
   Streben.stages['stufe-3'] = { frame };
 })();

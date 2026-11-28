@@ -92,7 +92,7 @@
    poster fields (--f1 … --f3), the small solid shape (--shape) and the large
    outline (--outline). Strong tones always next to pastels. */
 :root {
-  --stage-bg: var(--c-white);          /* behind the canvases */
+  --stage-bg: var(--c-cream);          /* behind the canvases (as in the other SCAPE° exhibits) */
 }
 [data-stage="start"]     { --accent: var(--c-red);     --accent-pale: var(--c-cream);       --f1: var(--c-cream);       --f2: var(--c-red);          --f3: var(--c-petrol);  --shape: var(--c-yellow); --outline: var(--c-white); }
 [data-stage="stufe-1"]   { --accent: var(--c-green-strong); --accent-pale: var(--c-green-pale); --f1: var(--c-green-pale); --f2: var(--c-green-strong); --f3: var(--c-navy); --shape: var(--c-amber); --outline: var(--c-white); }

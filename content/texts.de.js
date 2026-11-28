@@ -40,6 +40,14 @@ window.TEXTS = {
   },
 
 
+  // The control row under every simulation (same shape as the other SCAPE° exhibits).
+  lab: {
+    speed: 'Tempo',
+    slow: 'Langsam',
+    normal: 'Normal',
+    fast: 'Schnell'
+  },
+
   // ---- Start page ----------------------------------------------------------
   start: {
     kicker: 'Eine Simulation in drei Stufen',
@@ -73,6 +81,7 @@ window.TEXTS = {
     canvasAria: 'Ein warmer und ein kalter Block, verbunden durch einen Kanal mit Tor – oder ein Glas Wasser mit Tinte',
     badge: 'Öffne das Tor',
     dropAgain: 'Neuer Tropfen',
+    resetAria: 'Neu starten: alles wieder auf Anfang',
     canvas: {
       warm: 'WARM',
       cold: 'KALT',
@@ -120,7 +129,7 @@ window.TEXTS = {
         body: '<p>Die Teilchen sind hier riesig, und es sind nur wenige. In einem einzigen Kubikzentimeter Luft stecken etwa 25 Trillionen Teilchen, und sie fliegen mit rund 500 m/s viel schneller. Darum dauert der Ausgleich hier Sekunden – in einem echten Zimmer mischt sich Luft vor allem durch Luftbewegungen.</p>'
       }
     },
-    next: 'Weiter zu Stufe 2: Land-See-Wind →'
+    next: 'Stufe 2: Land-See-Wind →'
   },
 
   // ---- Stage 2: sea breeze -------------------------------------------------
@@ -130,6 +139,8 @@ window.TEXTS = {
     canvasAria: 'Querschnitt durch Küste, Meer und Luft',
     badge: 'Zieh die Sonne über den Himmel',
     auto: 'Zeit läuft',
+    playAria: 'Zeit laufen lassen oder anhalten',
+    resetAria: 'Zurück auf 13 Uhr',
     dayAria: 'Tageszeit',
     day: { night: 'Nacht', morning: 'Morgen', noon: 'Mittag', evening: 'Abend' },
     clock: (hh, mm) => hh + ':' + mm + ' Uhr',
@@ -137,7 +148,7 @@ window.TEXTS = {
     sunOff: 'Sonne aus',
     showAria: 'Was die Zeichnung zeigt',
     show: { arrows: 'Pfeile', isobars: 'Isobaren', smoke: 'Rauch', tracers: 'Luftteilchen' },
-    howto: '<p>Ein Schnitt durch Meer, Küste und Luft. Die Sonne heizt das Land schneller als das Wasser.</p><p><b>Du bestimmst die Tageszeit:</b> Zieh die Sonne über den Himmel (nachts den Mond) – oder schieb den Regler unter der Uhr. Schaltest du <b>Zeit läuft</b> ein, vergeht der Tag von selbst.</p><p><b>Alles andere passiert von allein:</b> Land und Meer werden unterschiedlich schnell warm, die Luft kommt in Bewegung, Rauch, Fahne und Segler zeigen den Wind. Oben steht, welcher Wind gerade weht und warum. Die Thermometer vergleichen Land und Meer.</p><p>Die violetten Linien sind <b>Isobaren</b>, Linien gleichen Luftdrucks. Über dem warmen Boden steigt die Luft auf, unten entsteht ein <b>Tief (T)</b>, über dem kühleren Boden ein <b>Hoch (H)</b>. Am Boden weht der Wind vom Hoch zum Tief.</p><p>Die Fahne an der Küste und das Segel zeigen, wohin der Wind weht.</p>',
+    howto: '<p>Ein Schnitt durch Meer, Küste und Luft. Die Sonne heizt das Land schneller als das Wasser.</p><p><b>Du bestimmst die Tageszeit:</b> Zieh die Sonne über den Himmel (nachts den Mond) – oder schieb den Regler <b>Tageszeit</b>. Mit <b>▶</b> vergeht der Tag von selbst, <b>❚❚</b> hält ihn an; <b>Tempo</b> bestimmt, wie schnell. <b>↻</b> stellt die Uhr zurück auf 13 Uhr.</p><p><b>Alles andere passiert von allein:</b> Land und Meer werden unterschiedlich schnell warm, die Luft kommt in Bewegung, Rauch, Fahne und Segler zeigen den Wind. Oben steht, welcher Wind gerade weht und warum. Die Thermometer vergleichen Land und Meer.</p><p>Die violetten Linien sind <b>Isobaren</b>, Linien gleichen Luftdrucks. Über dem warmen Boden steigt die Luft auf, unten entsteht ein <b>Tief (T)</b>, über dem kühleren Boden ein <b>Hoch (H)</b>. Am Boden weht der Wind vom Hoch zum Tief.</p><p>Die Fahne an der Küste und das Segel zeigen, wohin der Wind weht.</p>',
     canvas: {
       isobars: 'ISOBAREN',
       high: 'H',
@@ -179,7 +190,8 @@ window.TEXTS = {
         body: '<p>Ein ganzer Tag dauert hier nur 48 Sekunden, und die Luft kreist in einer einzigen gleichmäßigen Walze. In Wirklichkeit reicht der Seewind meist nur einige Hundert Meter hoch und einige Kilometer weit ins Land. Temperaturen, Druck und Windstärke sind grob vereinfacht.</p>'
       }
     },
-    next: 'Weiter zu Stufe 3: Hoch und Tief →'
+    back: '← Stufe 1: Ausgleichsströme',
+    next: 'Stufe 3: Hoch und Tief →'
   },
 
   // ---- Stage 3: weather map ------------------------------------------------
@@ -196,6 +208,12 @@ window.TEXTS = {
     toolHigh: 'Hoch malen (Luft dazu)',
     toolLow: 'Tief malen (Luft weg)',
     toolProbe: 'Windmesser: Wind messen',
+    tool: { high: 'Hoch', low: 'Tief', probe: 'Messen' },
+    sizeLow: 'klein',
+    sizeHigh: 'groß',
+    sizeOut: km => 'Ø ' + km + ' km',
+    playAria: 'Druckausgleich laufen lassen oder anhalten',
+    resetAria: 'Zurück zur Ausgangslage: Islandtief und Azorenhoch',
     size: 'Größe',
     balance: 'Ausgleich',
     balanceAria: 'Druckausgleich: Luft strömt vom Hoch ins Tief und gleicht den Druck aus. Aus = eingefroren.',
@@ -207,7 +225,7 @@ window.TEXTS = {
     sunOn: 'Sonne an',
     sunOff: 'Sonne aus',
     arrows: 'Pfeile',
-    howto: '<p>Wähle <b>H</b> oder <b>T</b> und halte den Finger auf die Karte: Mit H häufst du Luft an (Hoch), mit T nimmst du sie weg (Tief). Mit <b>Größe</b> stellst du ein, wie groß das Hoch oder Tief wird.</p><p>Mit dem <b>Windmesser</b> (Fähnchen) stellst du eine Messstation auf: Tipp auf die Karte, und sie misst dort Windrichtung und Windstärke. Du kannst sie verschieben, danach wieder H oder T wählen und weitermalen – die Station misst weiter. Tippst du mit dem Windmesser auf die Station, verschwindet sie.</p><p>Die Linien sind <b>Isobaren</b>: Je enger sie liegen, desto stärker weht der Wind.</p><p><b>Erdrotation</b>: Auf der Nordhalbkugel wird der Wind nach rechts abgelenkt. Er kreist dann gegen den Uhrzeigersinn um das Tief – und das Tief füllt sich langsamer.</p><p>Mit dem Ansicht-Schalter (Kreise = von oben, Schichten = von der Seite) schaust du <b>von der Seite</b> auf die Luft und wählst, wo geschnitten wird: Im Hoch sinkt die Luft ab und der Himmel wird klar, im Tief steigt sie auf und es bilden sich Wolken.</p><p>Schaltest du den <b>Ausgleich</b> aus, frierst du den Druckausgleich ein und kannst in Ruhe messen.</p>',
+    howto: '<p>Wähle oben links im Bild <b>Hoch</b> oder <b>Tief</b> und halte den Finger auf die Karte: Mit H häufst du Luft an (Hoch), mit T nimmst du sie weg (Tief). Mit <b>Größe</b> stellst du ein, wie groß das Hoch oder Tief wird.</p><p>Mit <b>Messen</b> (Fähnchen) stellst du eine Messstation auf: Tipp auf die Karte, und sie misst dort Windrichtung und Windstärke. Du kannst sie verschieben, danach wieder H oder T wählen und weitermalen – die Station misst weiter. Tippst du mit dem Windmesser auf die Station, verschwindet sie.</p><p>Die Linien sind <b>Isobaren</b>: Je enger sie liegen, desto stärker weht der Wind.</p><p><b>Erdrotation</b>: Auf der Nordhalbkugel wird der Wind nach rechts abgelenkt. Er kreist dann gegen den Uhrzeigersinn um das Tief – und das Tief füllt sich langsamer.</p><p>Mit dem Ansicht-Schalter (Kreise = von oben, Schichten = von der Seite) schaust du <b>von der Seite</b> auf die Luft und wählst, wo geschnitten wird: Im Hoch sinkt die Luft ab und der Himmel wird klar, im Tief steigt sie auf und es bilden sich Wolken.</p><p><b>▶ / ❚❚</b>: Der Druckausgleich läuft oder steht still – zum Beispiel, um in Ruhe zu messen. <b>Tempo</b> bestimmt, wie schnell sich die Unterschiede ausgleichen. <b>↻</b> holt die Ausgangslage mit Islandtief und Azorenhoch zurück.</p>',
     canvas: {
       high: 'H',
       low: 'T',
@@ -249,6 +267,7 @@ window.TEXTS = {
         body: '<p>Die Karte zeigt die <b>synoptische Skala</b>: Hochs und Tiefs, die Hunderte bis Tausende Kilometer groß sind – so wie auf der Wetterkarte im Fernsehen. Echte Tiefs halten sich tagelang, hier gleichen sie sich in Sekunden aus. Am Anfang liegen ein <b>Islandtief</b> und ein <b>Azorenhoch</b> auf der Karte, die bekanntesten Druckgebilde über dem Nordatlantik.</p><p>In Wirklichkeit sorgt die Sonne ständig für neue Unterschiede, weil sie die Erde ungleich erwärmt. Darum hört das Wetter nie auf.</p>'
       }
     },
+    back: '← Stufe 2: Land-See-Wind',
     next: 'Zurück zum Anfang →'
   }
 };

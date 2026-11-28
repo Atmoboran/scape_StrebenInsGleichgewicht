@@ -64,14 +64,6 @@
   </div>
   <div class="page">
     <div class="lab">
-      <div class="lab-pre">
-        <div class="row">
-          <div class="seg" role="group" data-t-aria="s1.modesAria" id="s1modes">
-            <button type="button" class="btn" data-mode="waerme" aria-pressed="true" data-t="s1.modes.waerme"></button>
-            <button type="button" class="btn" data-mode="tinte" aria-pressed="false" data-t="s1.modes.tinte"></button>
-          </div>
-        </div>
-      </div>
       <div class="lab-stage">
         <div class="stage-frame square fit sim-frame" id="f1">
           <div class="meter" id="m1"><span class="meter-label" data-t="meter.label"></span><div class="meter-track"><div class="meter-fill"></div><div class="meter-zero"></div></div><span class="meter-val"></span></div>
@@ -79,35 +71,29 @@
         </div>
       </div>
       <div class="lab-post">
-        <div class="controls">
-          <button type="button" class="btn big primary" id="s1wall" data-t="s1.wallOpen"></button>
-          <button type="button" class="btn big" id="s1reset"><span><span data-t="s1.reset"></span><span class="sub" data-t="s1.resetSub"></span></span></button>
+      <div class="ctl-row">
+        <button type="button" class="btn icon primary" id="s1wall"><svg class="ico-open" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6" width="7" height="12"/><rect x="15.5" y="6" width="7" height="12"/><path d="M8.5 10h7M8.5 14h7"/></svg><svg class="ico-close" viewBox="0 0 24 24" aria-hidden="true"><rect x="1.5" y="6" width="7" height="12"/><rect x="15.5" y="6" width="7" height="12"/><path d="M8.5 10h7M8.5 14h7"/><path d="M12 8v8" stroke-width="3.2"/></svg><svg class="ico-drop" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3c3 4 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-7 6-11z" fill="currentColor" stroke="none"/></svg><span class="btn-sub" id="s1wallLbl"></span></button>
+        <label class="select-field speed-field"><span class="select-label" data-t="lab.speed"></span><select id="s1speed"><option value="0.4" data-t="lab.slow"></option><option value="1" selected data-t="lab.normal"></option><option value="2.2" data-t="lab.fast"></option></select></label>
+        <button type="button" class="btn icon" id="s1reset" data-t-aria="s1.resetAria" data-t-title="s1.resetAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+        <button type="button" class="info" aria-controls="s1-note" data-t-aria="kit.infoAria"></button>
+      </div>
+      <div class="ctl-row mode-picks" role="group" data-t-aria="s1.modesAria" id="s1modes">
+        <button type="button" class="btn icon mode-pick" data-mode="waerme" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1" y="6" width="8" height="12" fill="#E41513"/><rect x="15" y="6" width="8" height="12" fill="#3274BA"/><path d="M9 10h6M9 14h6"/></svg><span class="btn-sub" data-t="s1.modes.waerme"></span></button>
+        <button type="button" class="btn icon mode-pick" data-mode="tinte" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V4"/><path d="M5 9h14" stroke-width="1.2"/><circle cx="12" cy="14" r="3.2" fill="#28348B" stroke="none"/></svg><span class="btn-sub" data-t="s1.modes.tinte"></span></button>
+      </div>
+      <div class="info-note" id="s1-note" hidden><p id="s1hint"></p><div data-t-html="s1.meterNote"></div></div>
+      <button type="button" class="btn tasks-open" aria-haspopup="dialog" aria-controls="s1dlg"><span data-t="kit.tasks"></span><span class="quiz-progress"></span></button>
+      <dialog class="quiz-dialog" id="s1dlg" data-t-aria="kit.tasks">
+        <div class="quiz-head"><h2 data-t="kit.tasks"></h2><button type="button" class="quiz-close" data-close data-t-aria="kit.close">&times;</button></div>
+        <div class="tasks" id="s1tasks">
+          <p class="quiz-intro" data-t="s1.tasks.intro"></p>
+          <ol class="quiz-list">
+            <li class="quiz-item" data-task="waerme"><p class="quiz-q" data-t="s1.tasks.waerme"></p></li>
+            <li class="quiz-item" data-task="tinte"><p class="quiz-q" data-t="s1.tasks.tinte"></p></li>
+          </ol>
+          <p class="status" id="s1status" aria-live="polite"></p>
         </div>
-        <p class="readout" id="s1read" aria-live="polite"></p>
-        <div class="dlg-row">
-          <button type="button" class="btn dlg-open" aria-controls="s1how" aria-haspopup="dialog"><span class="q" aria-hidden="true">?</span><span data-t="kit.howto"></span></button>
-          <button type="button" class="btn dlg-open task-open" aria-controls="s1dlg" aria-haspopup="dialog"><span data-t="kit.tasks"></span><span class="count"></span></button>
-        </div>
-        <dialog class="dlg" id="s1how" data-t-aria="kit.howto">
-          <div class="howto">
-            <h3 data-t="kit.howto"></h3>
-            <p id="s1hint"></p>
-            <div data-t-html="s1.meterNote"></div>
-          </div>
-          <button type="button" class="btn big" data-close data-t="kit.close"></button>
-        </dialog>
-        <dialog class="dlg" id="s1dlg" data-t-aria="kit.tasks">
-          <div class="tasks" id="s1tasks">
-            <h3 data-t="s1.tasks.title"></h3>
-            <p class="task-intro" data-t="s1.tasks.intro"></p>
-            <ul>
-              <li data-task="waerme"><span class="box"></span><span data-t="s1.tasks.waerme"></span></li>
-              <li data-task="tinte"><span class="box"></span><span data-t="s1.tasks.tinte"></span></li>
-            </ul>
-            <p class="status" id="s1status" aria-live="polite"></p>
-          </div>
-          <button type="button" class="btn big" data-close data-t="kit.close"></button>
-        </dialog>
+      </dialog>
       </div>
     </div>
     <div class="same">
@@ -129,7 +115,7 @@
       <details class="topic"><summary data-t="s1.topics.back.title"></summary><div class="topic-body" data-t-html="s1.topics.back.body"></div></details>
       <details class="topic"><summary data-t="s1.topics.model.title"></summary><div class="topic-body" data-t-html="s1.topics.model.body"></div></details>
     </div>
-    <div class="next-part"><a class="btn big" href="#stufe-2" data-t="s1.next"></a></div>
+    <div class="next-part"><a class="btn big primary" href="#stufe-2" data-t="s1.next"></a></div>
   </div>
 </section>
 
@@ -146,67 +132,56 @@
   </div>
   <div class="page">
     <div class="lab">
-      <div class="lab-pre">
-        <div class="controls">
-          <div class="day">
-            <div class="day-head">
-              <output class="clock" id="s2clock" for="s2day"></output>
-              <button type="button" class="switch" role="switch" aria-checked="false" id="s2auto"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span data-t="s2.auto"></span></button>
-            </div>
-            <input type="range" class="day-bar" id="s2day" min="0" max="24" step="0.05" value="13" data-t-aria="s2.dayAria">
-            <div class="day-labels" aria-hidden="true"><span data-t="s2.day.night"></span><span data-t="s2.day.morning"></span><span data-t="s2.day.noon"></span><span data-t="s2.day.evening"></span><span data-t="s2.day.night"></span></div>
-          </div>
-        </div>
-      </div>
       <div class="lab-stage">
         <div class="stage-frame wide fit sim-frame" id="f2">
           <canvas id="c2" data-t-aria="s2.canvasAria"></canvas>
         </div>
       </div>
       <div class="lab-post">
-        <div class="dev-only dev-box">
-          <h3 data-t="kit.devTitle"></h3>
-          <div class="controls">
-            <button type="button" class="btn" id="s2sun" aria-pressed="true" data-t="s2.sunOn"></button>
-          </div>
-          <div class="seg" role="group" data-t-aria="s2.showAria">
-            <button type="button" class="btn" data-toggle="arrows" aria-pressed="true" data-t="s2.show.arrows"></button>
-            <button type="button" class="btn" data-toggle="isobars" aria-pressed="true" data-t="s2.show.isobars"></button>
-            <button type="button" class="btn" data-toggle="smoke" aria-pressed="true" data-t="s2.show.smoke"></button>
-            <button type="button" class="btn" data-toggle="tracers" aria-pressed="true" data-t="s2.show.tracers"></button>
-          </div>
+      <div class="ctl-row">
+        <button type="button" class="btn icon primary" id="s2play" aria-pressed="false" data-t-aria="s2.playAria"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8V4z" fill="currentColor" stroke="none"/></svg><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+        <label class="select-field speed-field"><span class="select-label" data-t="lab.speed"></span><select id="s2speed"><option value="0.25" data-t="lab.slow"></option><option value="0.5" selected data-t="lab.normal"></option><option value="1.2" data-t="lab.fast"></option></select></label>
+        <button type="button" class="btn icon" id="s2reset" data-t-aria="s2.resetAria" data-t-title="s2.resetAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+        <button type="button" class="info" aria-controls="s2-note" data-t-aria="kit.infoAria"></button>
+      </div>
+      <div class="strength">
+        <div class="strength-head"><label for="s2day" data-t="s2.dayAria"></label><output class="clock" id="s2clock" for="s2day"></output></div>
+        <input type="range" class="day-bar" id="s2day" min="0" max="24" step="0.05" value="13">
+        <div class="day-labels" aria-hidden="true"><span data-t="s2.day.night"></span><span data-t="s2.day.morning"></span><span data-t="s2.day.noon"></span><span data-t="s2.day.evening"></span><span data-t="s2.day.night"></span></div>
+      </div>
+      <div class="info-note" id="s2-note" hidden data-t-html="s2.howto"></div>
+      <div class="dev-only dev-box">
+        <h3 data-t="kit.devTitle"></h3>
+        <div class="controls">
+          <button type="button" class="btn" id="s2sun" aria-pressed="true" data-t="s2.sunOn"></button>
         </div>
-        <div class="dlg-row">
-          <button type="button" class="btn dlg-open" aria-controls="s2how" aria-haspopup="dialog"><span class="q" aria-hidden="true">?</span><span data-t="kit.howto"></span></button>
-          <button type="button" class="btn dlg-open task-open" aria-controls="s2dlg" aria-haspopup="dialog"><span data-t="kit.tasks"></span><span class="count"></span></button>
+        <div class="seg" role="group" data-t-aria="s2.showAria">
+          <button type="button" class="btn" data-toggle="arrows" aria-pressed="true" data-t="s2.show.arrows"></button>
+          <button type="button" class="btn" data-toggle="isobars" aria-pressed="true" data-t="s2.show.isobars"></button>
+          <button type="button" class="btn" data-toggle="smoke" aria-pressed="true" data-t="s2.show.smoke"></button>
+          <button type="button" class="btn" data-toggle="tracers" aria-pressed="true" data-t="s2.show.tracers"></button>
         </div>
-        <dialog class="dlg" id="s2how" data-t-aria="kit.howto">
-          <div class="howto">
-            <h3 data-t="kit.howto"></h3>
-            <div data-t-html="s2.howto"></div>
-          </div>
-          <button type="button" class="btn big" data-close data-t="kit.close"></button>
-        </dialog>
-        <dialog class="dlg" id="s2dlg" data-t-aria="kit.tasks">
-          <div class="tasks" id="s2tasks">
-            <h3 data-t="s2.tasks.title"></h3>
-            <p class="task-intro" data-t-html="s2.tasks.intro"></p>
-            <button type="button" class="btn primary" id="s2task" data-t="s2.tasks.start"></button>
-            <ul>
-              <li data-task="boat"><span class="box"></span><span data-t="s2.tasks.boat"></span></li>
-              <li data-task="night"><span class="box"></span><span data-t="s2.tasks.night"></span></li>
-            </ul>
-            <p class="status" id="s2status" aria-live="polite"></p>
-          </div>
-          <button type="button" class="btn big" data-close data-t="kit.close"></button>
-        </dialog>
+      </div>
+      <button type="button" class="btn tasks-open" aria-haspopup="dialog" aria-controls="s2dlg"><span data-t="kit.tasks"></span><span class="quiz-progress"></span></button>
+      <dialog class="quiz-dialog" id="s2dlg" data-t-aria="kit.tasks">
+        <div class="quiz-head"><h2 data-t="kit.tasks"></h2><button type="button" class="quiz-close" data-close data-t-aria="kit.close">&times;</button></div>
+        <div class="tasks" id="s2tasks">
+          <p class="quiz-intro" data-t-html="s2.tasks.intro"></p>
+          <button type="button" class="btn primary" id="s2task" data-t="s2.tasks.start"></button>
+          <ol class="quiz-list">
+            <li class="quiz-item" data-task="boat"><p class="quiz-q" data-t="s2.tasks.boat"></p></li>
+            <li class="quiz-item" data-task="night"><p class="quiz-q" data-t="s2.tasks.night"></p></li>
+          </ol>
+          <p class="status" id="s2status" aria-live="polite"></p>
+        </div>
+      </dialog>
       </div>
     </div>
     <div class="topics">
       <details class="topic"><summary data-t="s2.topics.why.title"></summary><div class="topic-body" data-t-html="s2.topics.why.body"></div></details>
       <details class="topic"><summary data-t="s2.topics.model.title"></summary><div class="topic-body" data-t-html="s2.topics.model.body"></div></details>
     </div>
-    <div class="next-part"><a class="btn big" href="#stufe-3" data-t="s2.next"></a></div>
+    <div class="next-part split"><a class="btn big" href="#stufe-1" data-t="s2.back"></a><a class="btn big primary" href="#stufe-3" data-t="s2.next"></a></div>
   </div>
 </section>
 
@@ -223,69 +198,63 @@
   </div>
   <div class="page">
     <div class="lab">
-      <div class="lab-pre">
-        <div class="tools">
-          <div class="seg" role="group" data-t-aria="s3.toolsAria" id="s3tool">
-            <button type="button" class="btn tool" data-tool="high" aria-pressed="true" data-t-aria="s3.toolHigh" data-t-title="s3.toolHigh"><span class="tool-letter hi">H</span></button>
-            <button type="button" class="btn tool" data-tool="low" aria-pressed="false" data-t-aria="s3.toolLow" data-t-title="s3.toolLow"><span class="tool-letter lo">T</span></button>
-            <button type="button" class="btn tool" data-tool="probe" aria-pressed="false" data-t-aria="s3.toolProbe" data-t-title="s3.toolProbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V2"/><path d="M5 3h13l-3 3.5 3 3.5H5"/><path d="M2 22h6"/></svg></button>
-          </div>
-          <div class="range size-range" id="s3sizeRow"><label for="s3size" data-t="s3.size"></label><input type="range" id="s3size" min="2" max="6" step="0.5" value="3.5"><span class="size-dot" aria-hidden="true"></span></div>
-        </div>
-      </div>
       <div class="lab-stage">
         <div class="stage-frame square fit sim-frame" id="f3">
+          <div class="pick-ctl" role="group" data-t-aria="s3.toolsAria" id="s3tool">
+            <button type="button" class="pick" data-tool="high" aria-pressed="true" data-t-title="s3.toolHigh"><i class="hi">H</i><span data-t="s3.tool.high"></span></button>
+            <button type="button" class="pick" data-tool="low" aria-pressed="false" data-t-title="s3.toolLow"><i class="lo">T</i><span data-t="s3.tool.low"></span></button>
+            <button type="button" class="pick" data-tool="probe" aria-pressed="false" data-t-title="s3.toolProbe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22V2"/><path d="M5 3h13l-3 3.5 3 3.5H5"/></svg><span data-t="s3.tool.probe"></span></button>
+          </div>
           <canvas id="c3" class="paint" data-t-aria="s3.canvasAria"></canvas>
         </div>
       </div>
       <div class="lab-post">
-        <div class="controls s3-controls">
-          <div class="seg icon-seg" role="group" data-t-aria="s3.view" id="s3view">
-            <button type="button" class="btn" data-view="top" aria-pressed="true" data-t-aria="s3.viewTop" data-t-title="s3.viewTop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/></svg></button>
-            <button type="button" class="btn" data-view="side" aria-pressed="false" data-t-aria="s3.viewSide" data-t-title="s3.viewSide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20"/><path d="M2 16c4 0 6-3 10-3s6 3 10 3"/><path d="M2 10c4 0 6-3 10-3s6 3 10 3"/><path d="M2 4c4 0 6-2 10-2s6 2 10 2"/></svg></button>
-          </div>
+      <div class="ctl-row">
+        <button type="button" class="btn icon primary" id="s3play" aria-pressed="true" data-t-aria="s3.playAria" data-t-title="s3.playAria"><svg class="ico-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8V4z" fill="currentColor" stroke="none"/></svg><svg class="ico-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="3"/></svg></button>
+        <label class="select-field speed-field"><span class="select-label" data-t="lab.speed"></span><select id="s3speed"><option value="0.4" data-t="lab.slow"></option><option value="1" selected data-t="lab.normal"></option><option value="2.5" data-t="lab.fast"></option></select></label>
+        <button type="button" class="btn icon" id="s3reset" data-t-aria="s3.resetAria" data-t-title="s3.resetAria"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7M3 4v5h5"/></svg></button>
+        <button type="button" class="info" aria-controls="s3-note" data-t-aria="kit.infoAria"></button>
+      </div>
+      <div class="strength">
+        <div class="strength-head"><label for="s3size" data-t="s3.size"></label><output id="s3sizeOut" for="s3size"></output></div>
+        <div id="s3sizeRow"><input type="range" id="s3size" min="2" max="6" step="0.5" value="4.5">
+        <div class="strength-scale" aria-hidden="true"><span data-t="s3.sizeLow"></span><span data-t="s3.sizeHigh"></span></div></div>
+        <div class="spots">
           <button type="button" class="switch" role="switch" aria-checked="false" id="s3rot"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span data-t="s3.rot"></span></button>
-          <button type="button" class="switch" role="switch" aria-checked="true" id="s3balance" data-t-title="s3.balanceAria"><span class="switch-track" aria-hidden="true"><span class="switch-knob"></span></span><span data-t="s3.balance"></span></button>
+          <div class="seg icon-seg" role="group" data-t-aria="s3.view" id="s3view">
+            <button type="button" class="btn" data-view="top" aria-pressed="true" data-t-aria="s3.viewTop" data-t-title="s3.viewTop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><circle cx="12" cy="12" r="10"/></svg><span class="btn-sub" data-t="s3.viewTop"></span></button>
+            <button type="button" class="btn" data-view="side" aria-pressed="false" data-t-aria="s3.viewSide" data-t-title="s3.viewSide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 21h20"/><path d="M2 16c4 0 6-3 10-3s6 3 10 3"/><path d="M2 10c4 0 6-3 10-3s6 3 10 3"/><path d="M2 4c4 0 6-2 10-2s6 2 10 2"/></svg><span class="btn-sub" data-t="s3.viewSide"></span></button>
+          </div>
         </div>
         <div class="range cut-range" id="s3cutRow" hidden><label for="s3cut" data-t="s3.cut"></label><input type="range" id="s3cut" min="31" max="71" step="0.5" value="52"><output id="s3cutVal" for="s3cut"></output></div>
-        <div class="dev-only dev-box">
-          <h3 data-t="kit.devTitle"></h3>
-          <div class="controls">
-            <button type="button" class="btn" id="s3sun" aria-pressed="false" data-t="s3.sunOff"></button>
-            <button type="button" class="btn" id="s3arrows" aria-pressed="true" data-t="s3.arrows"></button>
-          </div>
-          <div class="range"><label for="s3speed" data-t="s3.speed"></label><input type="range" id="s3speed" min="0.1" max="4" step="0.1" value="1"><output id="s3speedVal" for="s3speed"></output></div>
+      </div>
+      <div class="info-note" id="s3-note" hidden data-t-html="s3.howto"></div>
+      <div class="dev-only dev-box">
+        <h3 data-t="kit.devTitle"></h3>
+        <div class="controls">
+          <button type="button" class="btn" id="s3sun" aria-pressed="false" data-t="s3.sunOff"></button>
+          <button type="button" class="btn" id="s3arrows" aria-pressed="true" data-t="s3.arrows"></button>
         </div>
-        <div class="dlg-row">
-          <button type="button" class="btn dlg-open" aria-controls="s3how" aria-haspopup="dialog"><span class="q" aria-hidden="true">?</span><span data-t="kit.howto"></span></button>
-          <button type="button" class="btn dlg-open task-open" aria-controls="s3dlg" aria-haspopup="dialog"><span data-t="kit.tasks"></span><span class="count"></span></button>
+      </div>
+      <button type="button" class="btn tasks-open" aria-haspopup="dialog" aria-controls="s3dlg"><span data-t="kit.tasks"></span><span class="quiz-progress"></span></button>
+      <dialog class="quiz-dialog" id="s3dlg" data-t-aria="kit.tasks">
+        <div class="quiz-head"><h2 data-t="kit.tasks"></h2><button type="button" class="quiz-close" data-close data-t-aria="kit.close">&times;</button></div>
+        <div class="tasks" id="s3tasks">
+          <ol class="quiz-list">
+            <li class="quiz-item" data-task="sturm"><p class="quiz-q" data-t="s3.tasks.sturm"></p></li>
+            <li class="quiz-item" data-task="wirbel"><p class="quiz-q" data-t="s3.tasks.wirbel"></p></li>
+            <li class="quiz-item" data-task="still"><p class="quiz-q" data-t="s3.tasks.still"></p></li>
+          </ol>
+          <p class="status" id="s3status" aria-live="polite"></p>
         </div>
-        <dialog class="dlg" id="s3how" data-t-aria="kit.howto">
-          <div class="howto">
-            <h3 data-t="kit.howto"></h3>
-            <div data-t-html="s3.howto"></div>
-          </div>
-          <button type="button" class="btn big" data-close data-t="kit.close"></button>
-        </dialog>
-        <dialog class="dlg" id="s3dlg" data-t-aria="kit.tasks">
-          <div class="tasks" id="s3tasks">
-            <h3 data-t="s3.tasks.title"></h3>
-            <ul>
-              <li data-task="sturm"><span class="box"></span><span data-t="s3.tasks.sturm"></span></li>
-              <li data-task="wirbel"><span class="box"></span><span data-t="s3.tasks.wirbel"></span></li>
-              <li data-task="still"><span class="box"></span><span data-t="s3.tasks.still"></span></li>
-            </ul>
-            <p class="status" id="s3status" aria-live="polite"></p>
-          </div>
-          <button type="button" class="btn big" data-close data-t="kit.close"></button>
-        </dialog>
+      </dialog>
       </div>
     </div>
     <div class="topics">
       <details class="topic"><summary data-t="s3.topics.rot.title"></summary><div class="topic-body" data-t-html="s3.topics.rot.body"></div></details>
       <details class="topic"><summary data-t="s3.topics.model.title"></summary><div class="topic-body" data-t-html="s3.topics.model.body"></div></details>
     </div>
-    <div class="next-part"><a class="btn big" href="#start" data-t="s3.next"></a></div>
+    <div class="next-part split"><a class="btn big" href="#stufe-2" data-t="s3.back"></a><a class="btn big" href="#start" data-t="s3.next"></a></div>
   </div>
 </section>
 

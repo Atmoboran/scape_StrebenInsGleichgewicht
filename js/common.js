@@ -32,7 +32,7 @@
         s = Math.min(canvas.width / W, canvas.height / H);
         ox = (canvas.width - W * s) / 2; oy = (canvas.height - H * s) / 2;
         ctx.setTransform(1, 0, 0, 1, 0, 0);
-        if (ox > 1 || oy > 1) { ctx.fillStyle = K.paper; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+        if (ox > 1 || oy > 1) { ctx.fillStyle = K.stage || K.paper; ctx.fillRect(0, 0, canvas.width, canvas.height); }
         ctx.setTransform(s, 0, 0, s, ox, oy);
         return true;
       },

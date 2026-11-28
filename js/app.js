@@ -1,5 +1,5 @@
 // Streben nach Gleichgewicht – navigation between the parts (hash routes
-// #start, #stufe-1 … #stufe-3), the task popups, the dev button and the
+// #start, #stufe-1 … #stufe-3), the task lists, the dev button and the
 // animation loop of the visible part.
 (() => {
   'use strict';
@@ -23,27 +23,42 @@
   window.addEventListener('hashchange', route);
   route();
 
-  // ---- popups: "Anleitung" (how-to) and "Aufgaben" (tasks) ----------------
-  $$('.dlg-open').forEach(btn => {
+  // ---- tasks: a full-width "Aufgaben" button with the progress on its right end.
+  // Desktop: the list unfolds right under the button; phone: a pop-up.
+  // A freshly solved task makes the button blink, so it is noticed without a
+  // message over the picture. (Same shape as the other SCAPE° exhibits.)
+  $$('.tasks-open').forEach(btn => {
     const dlg = document.getElementById(btn.getAttribute('aria-controls'));
-    btn.addEventListener('click', () => { btn.classList.remove('flash'); dlg.showModal(); });
-    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
-  });
-  // the task button shows the progress ("1/2") and flashes when a task is solved
-  $$('.task-open').forEach(btn => {
-    const dlg = document.getElementById(btn.getAttribute('aria-controls'));
+    const body = dlg.querySelector('.tasks');
+    const drop = document.createElement('div');
+    drop.className = 'tasks-drop'; drop.hidden = true;
+    btn.after(drop);
     const items = $$('li[data-task]', dlg);
-    const count = btn.querySelector('.count');
+    const progress = btn.querySelector('.quiz-progress');
     let shown = 0;
+    const blink = () => { btn.classList.toggle('solved', false); void btn.offsetWidth; btn.classList.toggle('solved', true); };
     const update = () => {
       const n = items.filter(li => li.classList.contains('done')).length;
-      count.textContent = n + '/' + items.length;
-      btn.classList.toggle('all-done', n === items.length);
-      if (n > shown && !dlg.open) { btn.classList.remove('flash'); void btn.offsetWidth; btn.classList.add('flash'); }
+      progress.textContent = n + '/' + items.length;
+      btn.classList.toggle('active', n === items.length);
+      if (n > shown) blink();
       shown = n;
     };
     update();
-    new MutationObserver(update).observe(dlg, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    new MutationObserver(update).observe(body, { subtree: true, attributes: true, attributeFilter: ['class'] });
+    const desktop = () => document.documentElement.dataset.view === 'desktop';
+    btn.addEventListener('click', () => {
+      btn.classList.toggle('solved', false);
+      if (desktop()) {
+        if (body.parentNode !== drop) drop.appendChild(body);
+        drop.hidden = !drop.hidden;
+        btn.setAttribute('aria-expanded', String(!drop.hidden));
+      } else {
+        if (body.parentNode !== dlg) { dlg.appendChild(body); drop.hidden = true; }
+        dlg.showModal();
+      }
+    });
+    dlg.addEventListener('click', e => { if (e.target === dlg || e.target.closest('[data-close]')) dlg.close(); });
   });
 
   // ---- dev button in the footer shows its state ----------------------------

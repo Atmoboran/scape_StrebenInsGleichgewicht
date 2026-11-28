@@ -55,7 +55,8 @@ THEME.tempColor = function (t) {
 // "H" (Hoch) and "T" (Tief) use THEME.data.high / THEME.data.low.
 THEME.streben = {
   ink: '#000000',              // outlines, text, the wall
-  paper: '#FFFFFF',            // margins around the drawings, light text
+  paper: '#FFFFFF',            // light text, boxes inside the drawings
+  stage: '#F2E4BA',            // behind the drawings (cream, as in the other SCAPE° exhibits)
   // Stage 1 – particle box
   box: { tinte: '#D4EDF8', dichte: '#CFE6CE', waerme: '#FFFFFF' },   // box background per experiment
   particle: '#442683',         // particles (density experiment)

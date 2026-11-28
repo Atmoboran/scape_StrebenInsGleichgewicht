@@ -14,7 +14,15 @@
   const W = 600, H = 600, M = 22, WX = 300, WT = 8, CELL = 16;
   const view = makeView($('#c1'), W, H), ctx = view.ctx;
   const meter = new Meter($('#m1'));
-  const wallBtn = $('#s1wall'), read = $('#s1read'), hint = $('#s1hint'), status = $('#s1status');
+  const wallBtn = $('#s1wall'), wallLbl = $('#s1wallLbl'), hint = $('#s1hint'), status = $('#s1status');
+  const speedSel = $('#s1speed');
+  // the main button: open / close the gate (warm & cold) or a new drop (ink); its icon and caption say which
+  const showWallBtn = () => {
+    const ink = mode === 'tinte';
+    wallBtn.dataset.state = ink ? 'drop' : wallOpen ? 'close' : 'open';
+    wallLbl.textContent = t(ink ? 's1.dropAgain' : wallOpen ? 's1.wallClose' : 's1.wallOpen');
+    wallBtn.setAttribute('aria-label', wallLbl.textContent);
+  };
   const tasks = SCAPE.tasks($('#s1tasks'));
   const hideBadge = Streben.firstHint($('#f1'), 's1.badge');
   const GW = Math.ceil(W / CELL), GH = Math.ceil(H / CELL);
@@ -114,7 +122,7 @@
       tlS = 60; trS = 10; [plS, prS] = sidePressure(); flowOn = false; balanced = false;
     }
     d0 = Math.max(1e-6, measure()); frac = 1;
-    wallBtn.textContent = t(ink ? 's1.dropAgain' : 's1.wallOpen');
+    showWallBtn();
     hint.innerHTML = t('s1.hints.' + mode);
   };
   const toggleWall = () => {
@@ -123,7 +131,7 @@
     // task: put the wall back once the difference shows 1 % or less
     if (wallOpen && Math.round(frac * 100) <= 1 && tasks.done(mode)) taskStatus();
     wallOpen = !wallOpen;
-    wallBtn.textContent = t(wallOpen ? 's1.wallClose' : 's1.wallOpen');
+    showWallBtn();
   };
   const taskStatus = () => {
     const all = ['waerme', 'tinte'].every(tasks.isDone);
@@ -253,7 +261,7 @@
   };
 
   const draw = () => {
-    ctx.fillStyle = K.paper; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = K.stage; ctx.fillRect(0, 0, W, H);
     if (mode === 'waerme') { drawWarmCold(); return; }
     ctx.fillStyle = K.box[mode]; ctx.fillRect(M, M, W - 2 * M, H - 2 * M);
     if (mode === 'tinte') {
@@ -267,15 +275,11 @@
     ctx.strokeStyle = K.ink; ctx.lineWidth = 4; ctx.strokeRect(M, M, W - 2 * M, H - 2 * M);
   };
 
-  const readout = () => {
-    if (mode === 'tinte') return t('s1.readout.tinte');
-    return t('s1.readout.waerme', Math.round(tlS), Math.round(trS), Math.round(plS), Math.round(prS));
-  };
-
-  let readT = 0;
   const frame = dt => {
     if (!view.fit()) return;
-    step(dt / 2); step(dt / 2);
+    // Tempo: more physics per frame, in small steps
+    const sim = dt * parseFloat(speedSel.value), n = Math.max(2, Math.ceil(sim / 0.008));
+    for (let i = 0; i < n; i++) step(sim / n);
     const raw = measure() / d0;
     frac += (Math.min(1, raw) - frac) * Math.min(1, dt * 4);
     meter.set(frac);
@@ -287,8 +291,6 @@
       flowOn = !balanced;
     }
     draw();
-    readT -= dt;
-    if (readT <= 0) { readT = 0.25; read.textContent = readout(); }
     // task (ink): wait until the ink is spread evenly
     if (mode === 'tinte' && !inkDone && Math.round(frac * 100) <= 5) { inkDone = true; if (tasks.done('tinte')) taskStatus(); }
   };
