@@ -336,3 +336,14 @@
 .tool-size .size-dot:disabled { cursor: default; }
 :root[data-view="desktop"] #f3.fit { height: calc(100svh - var(--head-h) - 24px - 62px); }
 .lab-stage .tool-bar { margin-bottom: 12px; }
+/* phone: H / T / Messen a little narrower, more room for the size circles */
+:root[data-view="mobile"] .tool-bar .tool { flex: 0.8 1 0; }
+:root[data-view="mobile"] .tool-size { flex: 1.9 1 0; }
+:root[data-view="mobile"] .tool-big { font-size: 22px; }
+:root[data-view="mobile"] .tool-bar .tool svg { width: 22px; height: 22px; }
+:root[data-view="mobile"] .tool-word { font-size: 11px; letter-spacing: .03em; }
+:root[data-view="mobile"] .tool-size .size-dots { gap: 6px; }
+:root[data-view="mobile"] .tool-size .size-dot { width: 38px; height: 38px; }
+:root[data-view="mobile"] .tool-size .size-dot[data-size="0"] i { width: 12px; height: 12px; }
+:root[data-view="mobile"] .tool-size .size-dot[data-size="1"] i { width: 20px; height: 20px; }
+:root[data-view="mobile"] .tool-size .size-dot[data-size="2"] i { width: 30px; height: 30px; }
