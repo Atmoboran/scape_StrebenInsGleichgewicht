@@ -458,13 +458,12 @@
   showSize();
   // Earth's rotation (switch) and pausing the balance
   $('#s3rot').addEventListener('click', e => { rotOn = !rotOn; e.currentTarget.setAttribute('aria-pressed', String(rotOn)); });
-  // ▶ / ❚❚: the pressure balance runs or is frozen; Tempo: how fast it evens out; ↻: back to the start
+  // ▶ / ❚❚: the pressure balance runs or is frozen; Tempo: how fast it evens out
   $('#s3play').addEventListener('click', e => {
     paused = !paused;
     e.currentTarget.setAttribute('aria-pressed', String(!paused));
   });
   $('#s3speed').addEventListener('change', e => { speed = parseFloat(e.target.value); });
-  $('#s3reset').addEventListener('click', () => { reset(); station.top = station.side = null; });
   // top or side view
   const cutSlider = $('#s3cut'), cutVal = $('#s3cutVal');
   const setCut = lat => { cutLat = clamp(Math.round(lat * 2) / 2, 31, 71); cutSlider.value = cutLat; cutVal.textContent = t('s3.cutVal', fmt(cutLat, cutLat % 1 ? 1 : 0)); };

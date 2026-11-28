@@ -372,3 +372,7 @@
 :root[data-view="desktop"] #f3:not(.is-full):not(:fullscreen) > canvas { flex: none; aspect-ratio: 1 / 1 !important; }
 /* Land-See-Wind: the first hint sits in the sky below the wind banner */
 #f2 .hint-badge { top: 26%; }
+
+/* Hoch und Tief: Erdrotation in the control row (globe + word), black when on */
+.ctl-row .rot-btn svg { width: 26px; height: 26px; stroke-width: 1.6; }
+.ctl-row .rot-btn[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
