@@ -21,10 +21,10 @@ adds one short line).
   in 2 halves, all 16 ways: 1 – 4 – 6 – 4 – 1) and entropy. Square stage.
 - **Stage 2 – Land-See-Wind** (`#stufe-2`): a cross-section through sea,
   coast and air in a tall picture (900 × 690). The visitor decides only the
-  **time of day**: drag the sun (at night the moon) across the sky, or use
-  the day bar (night | morning | midday | evening | night, with a sun/moon
-  knob); the "Zeit läuft" switch lets the day run by itself (off by
-  default). Everything else follows on its own: land and sea warm up at
+  **time of day**, with the day bar (night | morning | midday | evening |
+  night, with a sun/moon knob); ▶ / ❚❚ lets the whole simulation, the day
+  included, run or stand still, and a chosen hour shows at once.
+  Everything else follows on its own: land and sea warm up at
   different speeds, the air circulates, smoke, flag and boat react. A banner
   names the wind and its cause in plain words ("SEEWIND →" / "Das Land ist
   wärmer als das Meer"); thermometers compare land and sea.

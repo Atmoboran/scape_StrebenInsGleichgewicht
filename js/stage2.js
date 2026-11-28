@@ -1,9 +1,9 @@
 // Stage 2 – sea breeze / land breeze: a cross-section through sea, coast and
 // air. One circulation cell driven by the temperature difference between
 // land and sea.
-// What the visitor decides: only the time of day – by dragging the sun (or
-// the moon at night) across the sky, or with the day bar below the picture;
-// the "Zeit läuft" switch lets the day run by itself. Everything else follows:
+// What the visitor decides: only the time of day, with the "Tageszeit" bar;
+// ▶ / ❚❚ lets everything (the day included) run or stand still, "Tempo" sets
+// how fast the day passes. Everything else follows:
 // land and sea warm up at different speeds, the air circulates, smoke, flag
 // and boat react. A banner names the wind and its cause in plain words;
 // thermometers compare land and sea. Sun and display toggles only in dev mode.
@@ -16,12 +16,11 @@
   const view = makeView($('#c2'), W, H), ctx = view.ctx;
   const clock = $('#s2clock'), status = $('#s2status'), dayBar = $('#s2day');
   const tasks = SCAPE.tasks($('#s2tasks'));
-  const hideBadge = Streben.firstHint($('#f2'), 's2.badge');
   const SUN = ['s2.sunOn', 's2.sunOff'];
   const show = { arrows: true, isobars: true, smoke: true, tracers: true };
   const speedSel = $('#s2speed'), playBtn = $('#s2play');   // Tempo: hours per second while the day runs
   const ARC_Y = BASE - 70, ARC_RX = 390, ARC_RY = 380;   // path of sun and moon across the sky
-  let time = 13, running = true, sunOn = true, drag = null, simT = 0;   // simT: simulation seconds (for the flag flutter)   // running: ▶ – everything moves; ❚❚ – everything stands still
+  let time = 13, running = true, sunOn = true, simT = 0;   // simT: simulation seconds (for the flag flutter)   // running: ▶ – everything moves; ❚❚ – everything stands still
   let Tl = 24, Ts = 17;
   let dT = 0;
   const tracers = Array.from({ length: 150 }, () => ({ x: rnd(0, W), z: rnd(0, HC) }));
@@ -49,8 +48,8 @@
     showTime();
     if (!running) return;   // ❚❚ freezes the whole simulation, not only the clock
     simT += dt;
-    // the clock runs (not while the sun is dragged, and not during the boat task)
-    if (!drag && !task.active) time = (time + parseFloat(speedSel.value) * dt) % 24;
+    // the clock runs (not during the boat task)
+    if (!task.active) time = (time + parseFloat(speedSel.value) * dt) % 24;
     const [TlEq, TsEq] = eqTemps(time);
     Tl += (TlEq - Tl) * Math.min(1, dt / 0.7);   // land reacts fast
     Ts += (TsEq - Ts) * Math.min(1, dt / 3.0);   // water reacts slowly
@@ -251,7 +250,7 @@
     update(dt); draw();
   };
 
-  // ---- time of day: drag the sun / moon across the sky, or use the day bar ----
+  // ---- time of day: the day bar ----
   const showTime = () => {
     clock.textContent = fmtTime(time);
     if (document.activeElement !== dayBar) dayBar.value = time.toFixed(2);
@@ -259,27 +258,10 @@
   };
   // a chosen hour is shown at once: land and sea jump to their temperatures, the wind with them
   const setTime = h => { time = ((h % 24) + 24) % 24; [Tl, Ts] = eqTemps(time); dT = Tl - Ts; showTime(); };
-  dayBar.addEventListener('input', () => { hideBadge(); setTime(parseFloat(dayBar.value)); });
-  const cv = view.canvas;
-  cv.addEventListener('pointerdown', e => {
-    const p = view.local(e);
-    if (p.y > BASE - 20) return;   // only the sky
-    hideBadge();
-    drag = { night: time >= 18 || time < 6 };
-    cv.setPointerCapture(e.pointerId);
-    move(e);
-  });
-  // the sun moves across the day sky (6 – 18 h), the moon across the night sky (18 – 6 h)
-  const move = e => {
-    if (!drag) return;
-    const f = clamp((view.local(e).x - 50) / (W - 100), 0, 1);
-    setTime(drag.night ? 18 + 12 * f : 6 + 12 * f);
-  };
-  cv.addEventListener('pointermove', move);
-  ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
+  dayBar.addEventListener('input', () => setTime(parseFloat(dayBar.value)));
   // ▶ / ❚❚: the whole simulation runs or stands still; ↻: back to 13 o'clock
   const setRunning = on => { running = on; playBtn.setAttribute('aria-pressed', String(on)); };
-  playBtn.addEventListener('click', () => { hideBadge(); setRunning(!running); });
+  playBtn.addEventListener('click', () => setRunning(!running));
   $('#s2reset').addEventListener('click', () => { setTime(13); task.active = false; status.textContent = ''; });
   setRunning(true);
   // dev mode: sun and what the drawing shows
@@ -289,12 +271,11 @@
     if (k === 'smoke' && !on) smoke.length = 0;
   };
   const setSun = on => { sunOn = on; pressToggle($('#s2sun'), on, SUN); };
-  $('#s2sun').addEventListener('click', () => { hideBadge(); setSun(!sunOn); });
+  $('#s2sun').addEventListener('click', () => setSun(!sunOn));
   $$('[data-toggle]').forEach(b => b.addEventListener('click', () => setShow(b.dataset.toggle, !show[b.dataset.toggle])));
   // leaving dev mode restores the visitor defaults: everything on
   window.addEventListener('scape:dev', e => { if (!e.detail) { setSun(true); Object.keys(show).forEach(k => setShow(k, true)); } });
   $('#s2task').addEventListener('click', () => {
-    hideBadge();
     setSun(true); setTime(5); setRunning(true);
     boat.x = 160; task.active = true; task.time = 30;
     status.textContent = t('s2.tasks.go', 30);

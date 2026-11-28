@@ -137,7 +137,6 @@ window.TEXTS = {
     kicker: 'Stufe 2 von 3 · Wie Wind entsteht',
     headline: 'Land-See-Wind',
     canvasAria: 'Querschnitt durch Küste, Meer und Luft',
-    badge: 'Zieh die Sonne über den Himmel',
     auto: 'Zeit läuft',
     playAria: 'Simulation laufen lassen oder anhalten',
     resetAria: 'Zurück auf 13 Uhr',
@@ -148,7 +147,7 @@ window.TEXTS = {
     sunOff: 'Sonne aus',
     showAria: 'Was die Zeichnung zeigt',
     show: { arrows: 'Pfeile', isobars: 'Isobaren', smoke: 'Rauch', tracers: 'Luftteilchen' },
-    howto: '<p>Ein Schnitt durch Meer, Küste und Luft. Die Sonne heizt das Land schneller als das Wasser.</p><p><b>Du bestimmst die Tageszeit:</b> Zieh die Sonne über den Himmel (nachts den Mond) – oder schieb den Regler <b>Tageszeit</b>. Mit <b>▶</b> läuft alles – die Luft, der Rauch und die Uhr; <b>❚❚</b> hält alles an. <b>Tempo</b> bestimmt, wie schnell der Tag vergeht. <b>↻</b> stellt die Uhr zurück auf 13 Uhr.</p><p><b>Alles andere passiert von allein:</b> Land und Meer werden unterschiedlich schnell warm, die Luft kommt in Bewegung, Rauch, Fahne und Segler zeigen den Wind. Oben steht, welcher Wind gerade weht und warum. Die Thermometer vergleichen Land und Meer.</p><p>Die violetten Linien sind <b>Isobaren</b>, Linien gleichen Luftdrucks. Über dem warmen Boden steigt die Luft auf, unten entsteht ein <b>Tief (T)</b>, über dem kühleren Boden ein <b>Hoch (H)</b>. Am Boden weht der Wind vom Hoch zum Tief.</p><p>Die Fahne an der Küste und das Segel zeigen, wohin der Wind weht.</p>',
+    howto: '<p>Ein Schnitt durch Meer, Küste und Luft. Die Sonne heizt das Land schneller als das Wasser.</p><p><b>Du bestimmst die Tageszeit:</b> Schieb den Regler <b>Tageszeit</b>. Mit <b>▶</b> läuft alles – die Luft, der Rauch und die Uhr; <b>❚❚</b> hält alles an. <b>Tempo</b> bestimmt, wie schnell der Tag vergeht. <b>↻</b> stellt die Uhr zurück auf 13 Uhr.</p><p><b>Alles andere passiert von allein:</b> Land und Meer werden unterschiedlich schnell warm, die Luft kommt in Bewegung, Rauch, Fahne und Segler zeigen den Wind. Oben steht, welcher Wind gerade weht und warum. Die Thermometer vergleichen Land und Meer.</p><p>Die violetten Linien sind <b>Isobaren</b>, Linien gleichen Luftdrucks. Über dem warmen Boden steigt die Luft auf, unten entsteht ein <b>Tief (T)</b>, über dem kühleren Boden ein <b>Hoch (H)</b>. Am Boden weht der Wind vom Hoch zum Tief.</p><p>Die Fahne an der Küste und das Segel zeigen, wohin der Wind weht.</p>',
     canvas: {
       isobars: 'ISOBAREN',
       high: 'H',
@@ -171,7 +170,7 @@ window.TEXTS = {
     },
     tasks: {
       title: 'Aufgabe',
-      intro: 'Es ist frühmorgens, der Landwind treibt den Segler aufs Meer hinaus. <b>Bring ihn in 30 Sekunden ans Ufer!</b> Die Zeit steht still – zieh die Sonne (oder den Mond) oder schieb den Regler.',
+      intro: 'Es ist frühmorgens, der Landwind treibt den Segler aufs Meer hinaus. <b>Bring ihn in 30 Sekunden ans Ufer!</b> Die Zeit steht still – nur mit dem Regler <b>Tageszeit</b> geht es weiter.',
       start: 'Aufgabe starten',
       boat: 'Segler ans Ufer gebracht',
       night: 'Nachts Landwind beobachtet (Zeit nach 21 Uhr)',
