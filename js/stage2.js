@@ -21,7 +21,7 @@
   const show = { arrows: true, isobars: true, smoke: true, tracers: true };
   const speedSel = $('#s2speed'), playBtn = $('#s2play');   // Tempo: hours per second while the day runs
   const ARC_Y = BASE - 70, ARC_RX = 390, ARC_RY = 380;   // path of sun and moon across the sky
-  let time = 13, auto = false, sunOn = true, drag = null;
+  let time = 13, running = true, sunOn = true, drag = null, simT = 0;   // simT: simulation seconds (for the flag flutter)   // running: ▶ – everything moves; ❚❚ – everything stands still
   let Tl = 24, Ts = 17;
   let dT = 0;
   const tracers = Array.from({ length: 150 }, () => ({ x: rnd(0, W), z: rnd(0, HC) }));
@@ -43,12 +43,15 @@
     return t('s2.clock', String(hh).padStart(2, '0'), String(mm).padStart(2, '0'));
   };
 
+  // temperatures land and sea would reach at this hour
+  const eqTemps = h => { const s = sunOn ? sunF(h) : 0; return sunOn ? [11 + 16 * s, 16 + 1.5 * s] : [16, 16]; };
   const update = dt => {
-    // time runs by itself only with "Zeit läuft" (not while dragging or during the boat task)
-    if (auto && !drag && !task.active) time = (time + parseFloat(speedSel.value) * dt) % 24;
     showTime();
-    const s = sunOn ? sunF(time) : 0;
-    const TlEq = sunOn ? 11 + 16 * s : 16, TsEq = sunOn ? 16 + 1.5 * s : 16;
+    if (!running) return;   // ❚❚ freezes the whole simulation, not only the clock
+    simT += dt;
+    // the clock runs (not while the sun is dragged, and not during the boat task)
+    if (!drag && !task.active) time = (time + parseFloat(speedSel.value) * dt) % 24;
+    const [TlEq, TsEq] = eqTemps(time);
     Tl += (TlEq - Tl) * Math.min(1, dt / 0.7);   // land reacts fast
     Ts += (TsEq - Ts) * Math.min(1, dt / 3.0);   // water reacts slowly
     dT = Tl - Ts;
@@ -163,7 +166,7 @@
     ctx.fillStyle = K.ink; ctx.fillRect(fx - 2, fTop, 4, 110 - 8);
     const [u0] = vel(COAST, 20);
     const len = clamp(Math.abs(u0) * 0.5, 6, 70) * Math.sign(u0 || 1);
-    const flap = Math.sin(performance.now() / 120) * Math.min(6, Math.abs(u0) * 0.05);
+    const flap = Math.sin(simT * 1000 / 120) * Math.min(6, Math.abs(u0) * 0.05);
     ctx.fillStyle = K.vane;
     ctx.beginPath(); ctx.moveTo(fx, fTop); ctx.lineTo(fx + len, fTop + 12 + flap); ctx.lineTo(fx, fTop + 24); ctx.closePath(); ctx.fill();
 
@@ -254,7 +257,8 @@
     if (document.activeElement !== dayBar) dayBar.value = time.toFixed(2);
     dayBar.classList.toggle('night', time >= 18 || time < 6);
   };
-  const setTime = h => { time = ((h % 24) + 24) % 24; showTime(); };
+  // a chosen hour is shown at once: land and sea jump to their temperatures, the wind with them
+  const setTime = h => { time = ((h % 24) + 24) % 24; [Tl, Ts] = eqTemps(time); dT = Tl - Ts; showTime(); };
   dayBar.addEventListener('input', () => { hideBadge(); setTime(parseFloat(dayBar.value)); });
   const cv = view.canvas;
   cv.addEventListener('pointerdown', e => {
@@ -273,10 +277,11 @@
   };
   cv.addEventListener('pointermove', move);
   ['pointerup', 'pointercancel'].forEach(ev => cv.addEventListener(ev, () => { drag = null; }));
-  // ▶ / ❚❚: let the day run by itself, or stop it; ↻: back to 13 o'clock
-  const setAuto = on => { auto = on; playBtn.setAttribute('aria-pressed', String(on)); };
-  playBtn.addEventListener('click', () => { hideBadge(); setAuto(!auto); });
-  $('#s2reset').addEventListener('click', () => { setAuto(false); setTime(13); task.active = false; status.textContent = ''; });
+  // ▶ / ❚❚: the whole simulation runs or stands still; ↻: back to 13 o'clock
+  const setRunning = on => { running = on; playBtn.setAttribute('aria-pressed', String(on)); };
+  playBtn.addEventListener('click', () => { hideBadge(); setRunning(!running); });
+  $('#s2reset').addEventListener('click', () => { setTime(13); task.active = false; status.textContent = ''; });
+  setRunning(true);
   // dev mode: sun and what the drawing shows
   const setShow = (k, on) => {
     show[k] = on;
@@ -290,8 +295,7 @@
   window.addEventListener('scape:dev', e => { if (!e.detail) { setSun(true); Object.keys(show).forEach(k => setShow(k, true)); } });
   $('#s2task').addEventListener('click', () => {
     hideBadge();
-    setTime(5); setSun(true);
-    Tl = 11; Ts = 16; dT = Tl - Ts;
+    setSun(true); setTime(5); setRunning(true);
     boat.x = 160; task.active = true; task.time = 30;
     status.textContent = t('s2.tasks.go', 30);
     const dlg = $('#s2dlg'); if (dlg.open) dlg.close();   // the boat needs to be seen
